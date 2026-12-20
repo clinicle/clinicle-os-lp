@@ -2,10 +2,10 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>クリニクルOS かんたん適合チェック</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="10問に答えると、クリニクルOSの45本のレシピのうち、先生の医院で作れそうなものが分かります。">
+<meta name="description" content="10問に答えると、クリニクルOSの47本のレシピのうち、先生の医院で作れそうなものが分かります。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="クリニクルOS かんたん適合チェック｜10問で、先生の医院で作れそうなツールを確かめる">
-<meta property="og:description" content="10問に答えると、クリニクルOSの45本のレシピのうち、先生の医院で作れそうなものが分かります。答えはこのページの中だけで判定し、どこにも送りません。">
+<meta property="og:description" content="10問に答えると、クリニクルOSの47本のレシピのうち、先生の医院で作れそうなものが分かります。答えはこのページの中だけで判定し、どこにも送りません。">
 <meta property="og:url" content="https://clinicle.github.io/clinicle-os-lp/check.html">
 <meta property="og:image" content="https://clinicle.github.io/clinicle-os-lp/og.png">
 <meta property="og:image:width" content="1200">
@@ -35,6 +35,9 @@
   --ok:#5FD3B8; --ok-soft:#12302A; --cond:#E8A95A; --cond-soft:#3A2C18; --ng:#98A1AB; --ng-soft:#232D30; --scene:#A9B4E0; --scene-soft:#232A40; color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.7}
+/* 文節で折る(数文字だけ次の行に落ちる改行を出さない。2026-12-04 の決め・2026-12-20 に足した) */
+body{word-break:auto-phrase}
+h2,h3,p,li,b{text-wrap:pretty}
 .wrap{max-width:1180px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 header{display:grid;gap:8px;margin-bottom:28px}
 .eyebrow{font-size:12px;letter-spacing:.12em;color:var(--accent);font-weight:700}
@@ -98,7 +101,7 @@ textarea{width:100%;min-height:160px;font:12px/1.6 var(--font-body);color:var(--
   <header>
     <div class="eyebrow">クリニクルOS ／ かんたん適合チェック</div>
     <h1>先生の医院で作れそうなツールを、10問で確かめます</h1>
-    <p class="lead">カルテの種類やパソコンの環境を選ぶと、クリニクルOSの45本のレシピを「すぐ始められる」「準備すればできる」「使う場面が少なそう」「今の環境では難しい」に分けて表示します。分からない質問は「わからない」を選んでください。</p>
+    <p class="lead">カルテの種類やパソコンの環境を選ぶと、クリニクルOSの47本のレシピを「すぐ始められる」「準備すればできる」「使う場面が少なそう」「今の環境では難しい」に分けて表示します。分からない質問は「わからない」を選んでください。</p>
     <p class="disclaimer">※ あくまで自動の事前チェックです。実際に作れるかは、ご参加後に先生の医院の環境を確かめて決めます。ご不明な点は info@clinicle.co.jp までご連絡ください。</p>
   </header>
 
@@ -255,6 +258,8 @@ const R=[
  ['R42','PDFに文字を書き込む','info',1,'15〜30分','手書きのメモとスキャンし直しの手間をなくします',[]],
  ['R43','ブラウザで使える動画編集','info',2,'半日','インストール不要で、院内研修や患者説明の動画を作れます',[]],
  ['R44','患者情報の匿名化（氏名を自動で伏せる）','safe',2,'1日','ファイルや文章の氏名・IDを自動で置き換えてからAIに渡します',[]],
+ ['R47','ガイドラインに沿った院内の書類をそろえる','safe',1,'半日〜1日','厚労省のガイドラインに沿って、運用管理規程・院内掲示・周知と研修の記録などを、確かめ済みのひな形の空欄を埋めてそろえます',[]],
+ ['R48','院内の機械のセキュリティ確認','safe',1,'1台5分＋1時間','院内のパソコンの更新・アカウント・USB・バックアップなどを、台本で読むだけ（書き換えない）で確かめて点検表にします。結果はAIに送りません',[]],
 ];
 
 function answers(){
