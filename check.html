@@ -114,6 +114,7 @@ textarea{width:100%;min-height:160px;font:12px/1.6 var(--font-body);color:var(--
           <label><input type="checkbox" id="dept-ortho" value="ortho" checked><span>整形外科</span></label>
           <label><input type="checkbox" id="dept-int" value="int"><span>内科</span></label>
           <label><input type="checkbox" id="dept-ped" value="ped"><span>小児科</span></label>
+          <label><input type="checkbox" id="dept-dent" value="dent"><span>歯科</span></label>
           <label><input type="checkbox" id="dept-other" value="other"><span>その他の科</span></label>
         </div></fieldset>
 
@@ -274,7 +275,7 @@ function answers(){
 
 // 段の決め方: 技術的に無理（ng）> 使う場面が少なそう（scene）> 準備すればできる（cond）> すぐ（ok）
 // 条件はカタログの前提・必要な技術・患者情報の欄と SKILL.md に書いてあるものだけ
-function judge(tags,a){
+function judge(tags,a,cat){
   const ng=[],cond=[],scene=[],info=[];
   const has=t=>tags.includes(t);
   if(has('tm')){
@@ -324,6 +325,8 @@ function judge(tags,a){
   if(has('ortho') && !a.dept.includes('ortho')) scene.push('整形外科でよく使う道具です');
   // 当番医は問いが無いので段を動かさず、メモとして出す
   if(has('toban')) info.push('休日当番医を担当している医院で使う道具です');
+  // 歯科(2026-12-20): 歯科のカルテ・レセコンでの導入例はまだ無いので、カルテ画面と医事のレシピは確かめてから
+  if(a.dept.includes('dent') && (has('tm')||cat==='ika')) cond.push('歯科のカルテ・会計ソフトで動くかは、画面とデータの形を見て確かめます（歯科での導入例はまだありません）');
   const s=ng.length?'ng':(scene.length?'scene':(cond.length?'cond':'ok'));
   const why=s==='ng'?ng.map(t=>['n',t]):[...scene.map(t=>['s',t]),...cond.map(t=>['c',t]),...info.map(t=>['i',t])];
   return {s, why};
@@ -341,7 +344,7 @@ const MARK={n:'理由',s:'場面',c:'条件',i:'メモ'};
 
 function render(){
   const a=answers();
-  const rows=R.map(([n,name,cat,lv,time,desc,tags])=>({n,name,cat,lv,time,desc,...judge(tags,a),pre:tags.includes('pre12'),want:a.want.includes(cat)}));
+  const rows=R.map(([n,name,cat,lv,time,desc,tags])=>({n,name,cat,lv,time,desc,...judge(tags,a,cat),pre:tags.includes('pre12'),want:a.want.includes(cat)}));
   const cnt={ok:0,cond:0,scene:0,ng:0}; rows.forEach(r=>cnt[r.s]++);
   document.getElementById('summary').innerHTML=GROUPS.map(([k,t])=>`<div class="sum ${k}"><b>${cnt[k]}</b><span>${t}</span></div>`).join('');
   const sortFn=(x,y)=>parseInt(x.n.slice(1))-parseInt(y.n.slice(1));
