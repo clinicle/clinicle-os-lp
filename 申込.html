@@ -92,6 +92,9 @@ footer{padding:36px 0 0;color:var(--ink-soft);font-size:15px}
   <div class="f" style="margin-top:14px"><span style="display:block;font-weight:700;font-size:16.5px">電子カルテ<span class="req">必須</span></span>
     <div class="opts"><label><input type="radio" name="カルテ" value="クラウド型" required>クラウド型</label><label><input type="radio" name="カルテ" value="オンプレ型">オンプレ型</label><label><input type="radio" name="カルテ" value="その他">その他</label></div>
     <div class="sub"><input type="text" name="カルテ名" placeholder="カルテの名称(分かれば)。その他の場合はその内容"></div></div>
+  <div class="f" style="margin-top:14px"><span style="display:block;font-weight:700;font-size:16.5px">カルテの画面で今使っている拡張機能・スクリプト<span class="req">必須</span><small style="display:block;font-weight:400;color:var(--ink-soft);margin-top:2px">例: Tampermonkey・画面を読むアプリ・RPA</small></span>
+    <div class="opts"><label><input type="radio" name="拡張機能・スクリプト" value="使っている" required>使っている</label><label><input type="radio" name="拡張機能・スクリプト" value="使っていない">使っていない</label><label><input type="radio" name="拡張機能・スクリプト" value="分からない">分からない</label></div>
+    <div class="sub"><input type="text" name="拡張機能の内容" placeholder="使っている場合は、名前と何に使っているか(分かる範囲で)"></div></div>
   <div class="f" style="margin-top:14px"><span style="display:block;font-weight:700;font-size:16.5px">Google アカウントの院内利用<span class="req">必須</span><small style="font-weight:400;color:var(--ink-soft);margin-left:6px">無料のものでも可</small></span>
     <div class="opts"><label><input type="radio" name="Google" value="あり" required>あり</label><label><input type="radio" name="Google" value="なし">なし</label></div></div>
   <div class="f" style="margin-top:14px"><span style="display:block;font-weight:700;font-size:16.5px">患者情報を AI に扱わせることについての院内の方針<span class="req">必須</span></span>
@@ -160,6 +163,7 @@ function buildBody(v, today){
   L.push("業務PC: "+v["業務PC"]);
   L.push("開発用PC: "+v["開発PC"]);
   L.push("カルテ: "+v["カルテ"]+(v["カルテ名"]?"("+v["カルテ名"]+")":""));
+  L.push("拡張機能・スクリプト: "+v["拡張機能・スクリプト"]+(v["拡張機能の内容"]?"("+v["拡張機能の内容"]+")":""));
   L.push("Google: "+v["Google"]);
   L.push("AI方針: "+v["方針"]+(v["方針の内容"]?"("+v["方針の内容"]+")":""));
   L.push("GitHub: "+(v["GitHub"]||"あとで"));
