@@ -37,6 +37,11 @@ textarea{min-height:80px;resize:vertical}
 input:focus,textarea:focus{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--accent-deep)}
 .opts{display:flex;flex-wrap:wrap;gap:8px 16px;margin:4px 0 0}
 .opts label{display:flex;align-items:center;gap:6px;font-size:17px;cursor:pointer}
+.q{margin:0 0 16px}
+span.t{display:block;font-weight:700;font-size:16.5px;margin-bottom:4px}
+label.f .t small,span.t small{display:block;font-weight:400;font-size:15px;line-height:1.6;color:var(--ink-soft);margin:0}
+p,span,small,li,legend{word-break:auto-phrase;text-wrap:pretty}
+.opts label{white-space:nowrap}
 .sub{margin:6px 0 0 24px}
 .chk{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;font-size:16.5px;cursor:pointer}
 .chk input{margin-top:6px;flex:none;width:18px;height:18px}
@@ -65,47 +70,89 @@ footer{padding:36px 0 0;color:var(--ink-soft);font-size:15px}
 <div class="eyebrow">Application</div>
 <h1>申込フォーム</h1>
 <p class="lede">パソコンでも携帯でも、そのまま入力できます。最後の「メールで送る」を押すと、お使いのメールアプリが開き、入力した内容が本文に入った状態で info@clinicle.co.jp 宛てのメールになります。送信ボタンを押すまでは、こちらには何も届きません。</p>
+<p class="lede">ご記入はこの1枚だけです。<b>分からない項目は「分からない」や空欄で大丈夫です</b>(あとで一緒に確かめます)。<b>パスワードやカード番号は、どの欄にも書かないでください。</b></p>
 
 <form id="f" novalidate onsubmit="return false">
 <fieldset>
-  <legend>1. 医療機関について</legend>
+  <legend>1. 医療機関と参加される方</legend>
   <label class="f"><span class="t">医療機関名<span class="req">必須</span></span><input type="text" name="医療機関名" required autocomplete="organization"></label>
   <label class="f"><span class="t">代表者(先生)のお名前<span class="req">必須</span></span><input type="text" name="代表者" required autocomplete="name"></label>
+  <div class="f q"><span class="t">開設の形<span class="req">必須</span><small>アカウントの名義を決めるために使います</small></span>
+    <div class="opts"><label><input type="radio" name="開設" value="個人開業" required>個人開業</label><label><input type="radio" name="開設" value="医療法人">医療法人</label><label><input type="radio" name="開設" value="その他">その他</label></div></div>
+  <div class="f q"><span class="t">医療機関の区分<span class="req">必須</span><small>料金が変わります</small></span>
+    <div class="opts"><label><input type="radio" name="区分" value="無床診療所" required>無床診療所(歯科診療所を含む)</label><label><input type="radio" name="区分" value="有床診療所">有床診療所</label><label><input type="radio" name="区分" value="病院">病院</label></div></div>
   <label class="f"><span class="t">請求書の宛名<small>医療機関名と違うときだけ</small></span><input type="text" name="請求書の宛名"></label>
   <label class="f"><span class="t">住所<span class="req">必須</span></span><input type="text" name="住所" required placeholder="〒000-0000 北海道札幌市…" autocomplete="street-address"></label>
-  <label class="f"><span class="t">電話<span class="req">必須</span></span><input type="tel" name="電話" required autocomplete="tel"></label>
+  <label class="f"><span class="t">電話<span class="req">必須</span><small>セットアップ会の当日にもつながる番号</small></span><input type="tel" name="電話" required autocomplete="tel"></label>
   <label class="f"><span class="t">連絡用メールアドレス<span class="req">必須</span><small>請求書・ご案内の送り先</small></span><input type="email" name="メール" required autocomplete="email"></label>
-  <label class="f"><span class="t">AI担当のスタッフ<small>院長先生と一緒にご参加いただく方。決まっていなければ空欄で</small></span><input type="text" name="AI担当スタッフ" placeholder="お名前とメールアドレス"></label>
+  <label class="f"><span class="t">AI担当のスタッフ<small>院長先生と一緒にセットアップ会に参加される方。決まっていなければ空欄で</small></span><input type="text" name="AI担当スタッフ" placeholder="例: 佐藤花子(理学療法士)"></label>
 </fieldset>
 
 <fieldset>
-  <legend>2. 環境について</legend>
-  <p class="lede" style="margin-bottom:14px">見立てと最初の設定に使います。</p>
-  <div class="f"><span class="t" style="display:block;font-weight:700;font-size:16.5px">医療機関の区分<span class="req">必須</span><small style="font-weight:400;color:var(--ink-soft);margin-left:6px">料金が変わります</small></span>
-    <div class="opts"><label><input type="radio" name="区分" value="無床診療所" required>無床診療所(歯科診療所を含む)</label><label><input type="radio" name="区分" value="有床診療所">有床診療所</label><label><input type="radio" name="区分" value="病院">病院</label></div></div>
-  <div class="f" style="margin-top:14px"><span style="display:block;font-weight:700;font-size:16.5px">診療に使うパソコン<span class="req">必須</span><small style="font-weight:400;color:var(--ink-soft);margin-left:6px">電子カルテ・受付・会計など</small></span>
+  <legend>2. 診療の環境</legend>
+  <div class="f q"><span class="t">診療に使うパソコン<span class="req">必須</span><small>電子カルテ・受付・会計など</small></span>
     <div class="opts"><label><input type="radio" name="診療PC" value="Windows" required>Windows</label><label><input type="radio" name="診療PC" value="Mac">Mac</label><label><input type="radio" name="診療PC" value="両方">両方</label></div></div>
-  <div class="f" style="margin-top:14px"><span style="display:block;font-weight:700;font-size:16.5px">診療以外の業務に使うパソコン<span class="req">必須</span><small style="font-weight:400;color:var(--ink-soft);margin-left:6px">院長・職員の書類作り・事務など</small></span>
+  <div class="f q"><span class="t">診療以外の業務に使うパソコン<span class="req">必須</span><small>院長・職員の書類作り・事務など</small></span>
     <div class="opts"><label><input type="radio" name="業務PC" value="Windows" required>Windows</label><label><input type="radio" name="業務PC" value="Mac">Mac</label><label><input type="radio" name="業務PC" value="両方">両方</label></div></div>
-  <div class="f" style="margin-top:14px"><span style="display:block;font-weight:700;font-size:16.5px">セットアップ会で使う開発用のパソコン<span class="req">必須</span><small style="font-weight:400;color:var(--ink-soft);margin-left:6px">Claude Code を入れる1台。当日の手順が Windows と Mac で違います</small></span>
-    <div class="opts"><label><input type="radio" name="開発PC" value="Windows" required>Windows</label><label><input type="radio" name="開発PC" value="Mac">Mac</label><label><input type="radio" name="開発PC" value="まだ決めていない">まだ決めていない</label></div></div>
-  <div class="f" style="margin-top:14px"><span style="display:block;font-weight:700;font-size:16.5px">電子カルテ<span class="req">必須</span></span>
+  <div class="f q"><span class="t">電子カルテ<span class="req">必須</span></span>
     <div class="opts"><label><input type="radio" name="カルテ" value="クラウド型" required>クラウド型</label><label><input type="radio" name="カルテ" value="オンプレ型">オンプレ型</label><label><input type="radio" name="カルテ" value="その他">その他</label></div>
     <div class="sub"><input type="text" name="カルテ名" placeholder="カルテの名称(分かれば)。その他の場合はその内容"></div></div>
-  <div class="f" style="margin-top:14px"><span style="display:block;font-weight:700;font-size:16.5px">カルテの画面で今使っている拡張機能・スクリプト<span class="req">必須</span><small style="display:block;font-weight:400;color:var(--ink-soft);margin-top:2px">例: Tampermonkey・画面を読むアプリ・RPA</small></span>
+  <div class="f q"><span class="t">電子カルテの端末はインターネットにつながっていますか<span class="req">必須</span></span>
+    <div class="opts"><label><input type="radio" name="カルテ端末" value="つながっている" required>つながっている</label><label><input type="radio" name="カルテ端末" value="つながっていない">つながっていない</label><label><input type="radio" name="カルテ端末" value="分からない">分からない</label></div></div>
+  <div class="f q"><span class="t">カルテの画面で今使っている拡張機能・スクリプト<span class="req">必須</span><small>例: Tampermonkey・画面を読むアプリ・RPA</small></span>
     <div class="opts"><label><input type="radio" name="拡張機能・スクリプト" value="使っている" required>使っている</label><label><input type="radio" name="拡張機能・スクリプト" value="使っていない">使っていない</label><label><input type="radio" name="拡張機能・スクリプト" value="分からない">分からない</label></div>
     <div class="sub"><input type="text" name="拡張機能の内容" placeholder="使っている場合は、名前と何に使っているか(分かる範囲で)"></div></div>
-  <div class="f" style="margin-top:14px"><span style="display:block;font-weight:700;font-size:16.5px">Google アカウントの院内利用<span class="req">必須</span><small style="font-weight:400;color:var(--ink-soft);margin-left:6px">無料のものでも可</small></span>
+  <div class="f q"><span class="t">Google アカウントの院内利用<span class="req">必須</span><small>無料のものでも可</small></span>
     <div class="opts"><label><input type="radio" name="Google" value="あり" required>あり</label><label><input type="radio" name="Google" value="なし">なし</label></div></div>
-  <div class="f" style="margin-top:14px"><span style="display:block;font-weight:700;font-size:16.5px">患者情報を AI に扱わせることについての院内の方針<span class="req">必須</span></span>
+  <div class="f q"><span class="t">院内で共有に使っているクラウド<span class="req">必須</span><small>作ったツールの置き場所にします</small></span>
+    <div class="opts"><label><input type="radio" name="クラウド" value="Google ドライブ" required>Google ドライブ</label><label><input type="radio" name="クラウド" value="OneDrive">OneDrive</label><label><input type="radio" name="クラウド" value="その他">その他</label><label><input type="radio" name="クラウド" value="なし">なし</label><label><input type="radio" name="クラウド" value="分からない">分からない</label></div></div>
+  <div class="f q"><span class="t">患者情報を AI に扱わせることについての院内の方針<span class="req">必須</span></span>
     <div class="opts"><label><input type="radio" name="方針" value="決めている" required>決めている</label><label><input type="radio" name="方針" value="未定">未定</label></div>
     <div class="sub"><input type="text" name="方針の内容" placeholder="決めている場合は、その内容"></div></div>
-  <label class="f" style="margin-top:14px"><span class="t">GitHub のユーザー名<small>あとからメールでも可</small></span><input type="text" name="GitHub" autocomplete="off" autocapitalize="off"></label>
-  <label class="f"><span class="t">初回セットアップ会の候補の時間帯<small>オンライン1時間・画面共有。2〜3つ</small></span><textarea name="候補の時間帯" placeholder="例: 平日 20〜22時、土曜 10〜12時、日曜 14〜17時"></textarea></label>
+  <label class="f"><span class="t">院内のネットやパソコンを管理している業者<small>分かれば</small></span><input type="text" name="管理業者" placeholder="例: カルテの業者・地元のパソコン業者・院内で管理"></label>
 </fieldset>
 
 <fieldset>
-  <legend>3. 料金とお支払い(確認)</legend>
+  <legend>3. 開発用のパソコン</legend>
+  <p class="note" style="margin:0 0 12px">Claude Code を入れて、ツールを「作る」ためのパソコンを1台決めてください。<b>院内のネットワークにつながる、診療には使わないパソコン</b>が理想です。</p>
+  <p class="note" style="margin:0 0 12px">まだ決まっていなければ、残りは「分からない」を選んでください。</p>
+  <div class="f q"><span class="t">開発用のパソコンは決まりましたか<span class="req">必須</span></span>
+    <div class="opts"><label><input type="radio" name="開発PC" value="開発専用" required>開発専用の1台を決めた</label><label><input type="radio" name="開発PC" value="事務用と兼用">事務用のパソコンと兼用</label><label><input type="radio" name="開発PC" value="診療用しかない">診療用のパソコンしかない</label><label><input type="radio" name="開発PC" value="まだ・相談したい">まだ・相談したい</label></div></div>
+  <div class="f q"><span class="t">そのパソコンの種類<span class="req">必須</span><small>当日の手順が Windows と Mac で違います</small></span>
+    <div class="opts"><label><input type="radio" name="OS" value="Windows 11" required>Windows 11</label><label><input type="radio" name="OS" value="Windows 10">Windows 10</label><label><input type="radio" name="OS" value="Mac">Mac</label><label><input type="radio" name="OS" value="分からない">分からない</label></div></div>
+  <div class="f q"><span class="t">自分でソフトを入れられますか<span class="req">必須</span><small>管理者の権限</small></span>
+    <div class="opts"><label><input type="radio" name="インストール" value="入れられる" required>入れられる</label><label><input type="radio" name="インストール" value="業者の許可が要る">業者・管理者の許可が要る</label><label><input type="radio" name="インストール" value="分からない">分からない</label></div></div>
+  <div class="f q"><span class="t">院内のネットワークにつながっていますか<span class="req">必須</span><small>共有フォルダ・プリンタと同じネットワーク</small></span>
+    <div class="opts"><label><input type="radio" name="院内ネット" value="つながっている" required>つながっている</label><label><input type="radio" name="院内ネット" value="つながっていない">つながっていない</label><label><input type="radio" name="院内ネット" value="分からない">分からない</label></div></div>
+  <div class="f q"><span class="t">共有のクラウドのアプリは入っていますか<span class="req">必須</span><small>パソコン版 Google ドライブなど</small></span>
+    <div class="opts"><label><input type="radio" name="同期アプリ" value="入っている" required>入っている</label><label><input type="radio" name="同期アプリ" value="入っていない">入っていない</label><label><input type="radio" name="同期アプリ" value="分からない">分からない</label></div></div>
+  <div class="f q"><span class="t">ビデオ会議(Google Meet)に参加できますか<span class="req">必須</span><small>当日は画面共有をします。カメラは無くても可</small></span>
+    <div class="opts"><label><input type="radio" name="会議" value="できる" required>できる</label><label><input type="radio" name="会議" value="マイクがない">マイク・スピーカーがない</label><label><input type="radio" name="会議" value="分からない">分からない</label></div></div>
+</fieldset>
+
+<fieldset>
+  <legend>4. 準備の進み具合</legend>
+  <p class="note" style="margin:0 0 12px">済んだものだけ印を付けてください。<b>何も済んでいなくても、このままお申し込みいただけます</b>。進め方は、お申し込みのあとにお送りするスターターガイドでご案内します。</p>
+  <div class="f q">
+    <label class="chk"><input type="checkbox" name="準備" value="Claude 有料プラン"><span>Claude のアカウントを作り、有料プランに入った</span></label>
+    <label class="chk"><input type="checkbox" name="準備" value="改善への協力オフ"><span>Claude の設定で「AIモデルの改善にご協力ください」をオフにした</span></label>
+    <label class="chk"><input type="checkbox" name="準備" value="Claude Code ログイン"><span>開発用のパソコンに Claude Code(デスクトップアプリ)を入れてログインした</span></label>
+    <label class="chk"><input type="checkbox" name="準備" value="GitHub 作成"><span>GitHub のアカウントを作り、メール認証まで済ませた</span></label>
+    <label class="chk"><input type="checkbox" name="準備" value="3サイト開く"><span>開発用のパソコンで claude.ai・github.com・meet.google.com が開いた</span></label>
+  </div>
+  <label class="f"><span class="t">GitHub のユーザー名<small>まだなら空欄で。あとからメールでお知らせください</small></span><input type="text" name="GitHub" placeholder="例: do-clinic" autocomplete="off" autocapitalize="off"></label>
+  <label class="f"><span class="t">Claude・GitHub の名義<small>決まっていれば</small></span><input type="text" name="名義" placeholder="例: 医療法人○○会/院長 山田太郎"></label>
+</fieldset>
+
+<fieldset>
+  <legend>5. 最初に楽にしたいこと・セットアップ会</legend>
+  <label class="f"><span class="t">いま一番手間がかかっている院内業務を3つまで<small>一言ずつで結構です。患者さんのお名前などは書かないでください</small></span><textarea name="困りごと" placeholder="例: 紹介状の下書き/リハビリの予約表/月末のレセプト点検"></textarea></label>
+  <label class="f"><span class="t">初回セットアップ会の候補の時間帯<small>オンライン1時間・画面共有。2〜3つ</small></span><textarea name="候補の時間帯" placeholder="例: 平日 20〜22時、土曜 10〜12時、日曜 14〜17時"></textarea></label>
+  <label class="f"><span class="t">心配なことや質問<small>任意</small></span><textarea name="質問"></textarea></label>
+</fieldset>
+
+<fieldset>
+  <legend>6. 料金とお支払い(確認)</legend>
   <ul class="fee">
     <li>最初の3か月(導入期): 月額 30,000円(税抜・税込33,000円)。有床診療所は月額 50,000円(税込55,000円)、病院は月額 70,000円(税込77,000円)。初期費用はありません</li>
     <li>4か月目以降: 伴走プラン 月額 30,000円(税抜。有床診療所は 50,000円、病院は 70,000円)か、セルフプラン 月額 10,000円(税抜)を毎月選びます(切替は前月末までのお申し出で翌月から。日割りなし)</li>
@@ -116,7 +163,7 @@ footer{padding:36px 0 0;color:var(--ink-soft);font-size:15px}
 </fieldset>
 
 <fieldset>
-  <legend>4. 確認事項<span class="req">すべて必須</span></legend>
+  <legend>7. 確認事項<span class="req">すべて必須</span></legend>
   <label class="chk"><input type="checkbox" name="確認" value="利用規約を読み、同意します" required><span><a href="クリニクルOS_利用規約.pdf" target="_blank" rel="noopener">利用規約(PDF)</a>を読み、同意します</span></label>
   <p class="note">本サービスは、医療機関(診療所・病院)が業務のためにご契約いただく事業者向けのサービスです。個人の方はお申し込みいただけません。個人情報の取扱いは<a href="プライバシーポリシー.html" target="_blank" rel="noopener">プライバシーポリシー</a>のとおりです。</p>
   <label class="chk"><input type="checkbox" name="確認" value="クリニクルOS本体のスキルは会員の間だけ使えるもので、解約後は削除し使用しないことを確認しました" required><span>クリニクルOS本体のスキルは会員の間だけ使えるもので、解約後は削除し使用しないことを確認しました</span></label>
@@ -137,7 +184,7 @@ footer{padding:36px 0 0;color:var(--ink-soft);font-size:15px}
   <p class="note">送る内容(コピーしてメールに貼れます):</p>
   <textarea id="body" readonly></textarea>
 </div>
-<p class="note">お送りいただいた内容は、お申し込みの受付と請求・ご案内のためだけに使い、第三者には渡しません。受付が済んだら、初回セットアップ会の日時をメールでお知らせします。</p>
+<p class="note">お送りいただいた内容は、お申し込みの受付・請求・ご案内と、初回セットアップ会の準備のためだけに使い、第三者には渡しません。受付が済んだら、初回セットアップ会の日時をメールでお知らせします。</p>
 </form>
 
 <footer>株式会社クリニクル(Clinicle)　お問い合わせ: info@clinicle.co.jp　<a href="プライバシーポリシー.html">プライバシーポリシー</a></footer>
@@ -152,22 +199,29 @@ function buildBody(v, today){
   L.push("");
   L.push("医療機関名: "+v["医療機関名"]);
   L.push("代表者: "+v["代表者"]);
+  L.push("開設・区分: "+v["開設"]+" / "+v["区分"]);
   L.push("請求書の宛名: "+(v["請求書の宛名"]||"同上"));
   L.push("住所: "+v["住所"]);
   L.push("電話: "+v["電話"]);
   L.push("メール: "+v["メール"]);
   L.push("AI担当スタッフ: "+(v["AI担当スタッフ"]||"未定"));
   L.push("");
-  L.push("区分: "+v["区分"]);
-  L.push("診療PC: "+v["診療PC"]);
-  L.push("業務PC: "+v["業務PC"]);
-  L.push("開発用PC: "+v["開発PC"]);
-  L.push("カルテ: "+v["カルテ"]+(v["カルテ名"]?"("+v["カルテ名"]+")":""));
+  L.push("診療PC: "+v["診療PC"]+" / 業務PC: "+v["業務PC"]);
+  L.push("カルテ: "+v["カルテ"]+(v["カルテ名"]?"("+v["カルテ名"]+")":"")+" / 端末のネット: "+v["カルテ端末"]);
   L.push("拡張機能・スクリプト: "+v["拡張機能・スクリプト"]+(v["拡張機能の内容"]?"("+v["拡張機能の内容"]+")":""));
-  L.push("Google: "+v["Google"]);
+  L.push("Google: "+v["Google"]+" / クラウド: "+v["クラウド"]);
   L.push("AI方針: "+v["方針"]+(v["方針の内容"]?"("+v["方針の内容"]+")":""));
-  L.push("GitHub: "+(v["GitHub"]||"あとで"));
+  L.push("管理業者: "+(v["管理業者"]||"未記入"));
+  L.push("");
+  L.push("開発用PC: "+v["開発PC"]+" / "+v["OS"]);
+  L.push("ソフトの導入: "+v["インストール"]+" / 院内ネット: "+v["院内ネット"]);
+  L.push("クラウドのアプリ: "+v["同期アプリ"]+" / ビデオ会議: "+v["会議"]);
+  L.push("準備済み: "+((v["準備"]||[]).join("・")||"まだ"));
+  L.push("GitHub: "+(v["GitHub"]||"あとで")+" / 名義: "+(v["名義"]||"未定"));
+  L.push("");
+  L.push("困りごと: "+(v["困りごと"]||"未記入"));
   L.push("候補の時間帯: "+(v["候補の時間帯"]||"あとで相談"));
+  L.push("質問: "+(v["質問"]||"なし"));
   L.push("");
   L.push("料金とお支払い: 確認済み");
   L.push("確認事項: "+(v["確認"]||[]).length+"項目すべてに同意(利用規約・解約後の削除・院外に渡さない・ツールは当院の資産・患者情報を貼らない・出力は自分で検証・Claude等の利用料は別)");
@@ -182,7 +236,7 @@ if (typeof module!=="undefined") module.exports={buildBody:buildBody};
   function collect(){
     var v={}, fd=new FormData(f);
     fd.forEach(function(val,key){
-      if(key==="確認"){(v[key]=v[key]||[]).push(val);} else {v[key]=String(val).trim();}
+      if(key==="確認"||key==="準備"){(v[key]=v[key]||[]).push(val);} else {v[key]=String(val).trim();}
     });
     return v;
   }
@@ -194,7 +248,9 @@ if (typeof module!=="undefined") module.exports={buildBody:buildBody};
       else if(el.type==="checkbox"){ if(!el.checked) missing.push("確認事項"); }
       else if(!el.value.trim()) missing.push(el.name);
     });
-    missing=missing.filter(function(x,i,a){return a.indexOf(x)===i;});
+    // 書き忘れの知らせは、項目の内部名ではなく画面の言葉で出す
+    var LABEL={"開設":"開設の形","区分":"医療機関の区分","メール":"連絡用メールアドレス","診療PC":"診療に使うパソコン","業務PC":"診療以外の業務に使うパソコン","カルテ":"電子カルテ","カルテ端末":"電子カルテの端末のインターネット","Google":"Google アカウント","クラウド":"共有のクラウド","方針":"AI についての院内の方針","開発PC":"開発用のパソコン","OS":"開発用のパソコンの種類","インストール":"ソフトを入れられるか","院内ネット":"院内のネットワーク","同期アプリ":"クラウドのアプリ","会議":"ビデオ会議"};
+    missing=missing.filter(function(x,i,a){return a.indexOf(x)===i;}).map(function(x){return LABEL[x]||x;});
     if(missing.length){ msg.textContent="未記入があります: "+missing.join("・"); msg.className="msg bad"; return null; }
     msg.className="msg"; return collect();
   }
